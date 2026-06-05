@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: golcerto-api
+    runtime: python
+    buildCommand: pip install fastapi uvicorn httpx python-dotenv
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: FOOTBALL_API_KEY
+        value: f46a04e1ac2ab82fea1d86863cac337b
+      - key: CACHE_TTL_SECONDS
+        value: 3600
